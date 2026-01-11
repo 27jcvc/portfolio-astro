@@ -1,0 +1,43 @@
+---
+
+import { getIconName } from "../../utils/icons";
+
+import { Icon } from "astro-icon/components";
+import { PERSONAL_INFO } from "../../data/personal";
+
+
+---
+
+<footer class="relative w-full py-12 bg-black/40 backdrop-blur-md border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+        
+        <a class="text-gray-400 hover:text-primary transition-all duration-300 hover:scale-105 active:scale-95 icon-glow" href="#home">
+            Julio Vazquez
+        </a>
+
+        <div class="flex items-center space-x-6">
+                    {
+            PERSONAL_INFO.socialLinks &&
+                PERSONAL_INFO.socialLinks.map((link) => (
+                    <a
+                        href={link.href}
+                        rel="noopener noreferrer"
+                        class="text-gray-400 hover:text-primary transition-all duration-300 hover:scale-110 active:scale-95 icon-glow"
+                        aria-label={`Mi perfil de ${link.label}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <Icon name={`lucide:${getIconName(link.label)}`} class="size-6" />
+                    </a>
+                ))
+        }
+        </div>
+    </div>
+</footer>
+
+<style>
+    /* Efecto de resplandor para los iconos del footer */
+    .icon-glow:hover {
+        filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.6));
+    }
+</style>

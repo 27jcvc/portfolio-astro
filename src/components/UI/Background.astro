@@ -1,0 +1,86 @@
+    ---
+    ---
+    <div class="main-bg">
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+    <div class="noise"></div>
+    </div>
+
+    <style is:global>
+    :root {
+        --bg-deep: #020503;
+        --green-glow: rgba(0, 255, 148, 0.3);
+        --star-1: #34d399;
+        --star-2: #6ee7b7;
+        --star-3: #a7f3d0;
+    }
+
+    .main-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1; /* Se mantiene detrás de todo */
+        background-color: var(--bg-deep);
+        background-image: radial-gradient(
+        circle at 50% -10%,
+        var(--green-glow) 0%,
+        rgba(5, 20, 15, 0.8) 45%,
+        var(--bg-deep) 85%
+        );
+        overflow: hidden;
+    }
+
+    /* Capa de ruido */
+    .noise {
+        position: absolute;
+        inset: 0;
+        opacity: 0.03;
+        pointer-events: none;
+        background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+    }
+
+    /* Estrellas */
+    #stars, #stars2, #stars3 {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+    }
+
+    #stars {
+        width: 1px; height: 1px;
+        box-shadow: 1744px 122px var(--star-1), 134px 1321px var(--star-1), 92px 859px var(--star-1), 456px 456px var(--star-1), 800px 300px var(--star-1), 1200px 600px var(--star-1);
+        animation: animStar 70s linear infinite;
+    }
+
+    #stars2 {
+        width: 2px; height: 2px;
+        box-shadow: 544px 322px var(--star-2), 734px 621px var(--star-2), 223px 523px var(--star-2), 1500px 600px var(--star-2);
+        animation: animStar 120s linear infinite;
+    }
+
+    #stars3 {
+        width: 3px; height: 3px;
+        box-shadow: 244px 722px var(--star-3), 934px 221px var(--star-3), 423px 823px var(--star-3);
+        animation: animStar 180s linear infinite;
+    }
+
+    #stars:after, #stars2:after, #stars3:after {
+        content: " ";
+        position: absolute;
+        top: 2000px;
+        width: inherit;
+        height: inherit;
+        box-shadow: inherit;
+    }
+
+    @keyframes animStar {
+        from { transform: translateY(0px); }
+        to { transform: translateY(-2000px); }
+    }
+    </style>

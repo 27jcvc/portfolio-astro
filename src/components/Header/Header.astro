@@ -1,0 +1,36 @@
+---
+import Links from "../Links/Links.astro";
+import Title from "../UI/Title.astro";
+import { PERSONAL_INFO } from "../../data/personal";
+---
+
+<header
+  id="home"
+  class="relative h-screen flex flex-col items-center justify-center text-center px-4"
+>
+  <main class="relative z-10 flex flex-col items-center">
+    <Title level={1} animate={true}>
+      Hi, I'm {PERSONAL_INFO.name}
+    </Title>
+    <p
+      class="text-lg md:text-2xl text-white mb-8 max-w-2xl font-medium"
+      data-aos="fade-up"
+      data-aos-delay="200"
+    >
+      {PERSONAL_INFO.heroDescription}
+    </p>
+    <div data-aos="fade-up" data-aos-delay="400">
+      <Links />
+    </div>
+    <!-- <a
+      href={PERSONAL_INFO.resumeUrl}
+      class="btn-contact"
+      data-aos="fade-up"
+      data-aos-delay="600"
+    > -->
+      <!-- About me -->
+    <!-- </a> -->
+    
+  </main>
+  <!-- Colors:  -->
+</header>

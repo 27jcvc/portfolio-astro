@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* --- TUS COLORES BASE (Mejorados para Dark Mode) --- */
+:root {
+  --primary-green: #10b981;    /* Verde Esmeralda vivo */
+  --hover-green: #34d399;      /* Verde más claro para el brillo */
+  --deep-green: #064e3b;       /* Fondo oscuro para texto en botones */
+  --bg-dark: #020617;          /* Tu fondo casi negro */
+}
+
+.primary {
+  color: var(--primary-green);
+}
+
+.bg-primary {
+  background-color: var(--primary-green);
+  color: var(--deep-green);
+  font-weight: 600;
+  transition: all 0.3s ease; /* Transición suave para todos los cambios */
+}
+
+/* --- EL HOVER LLAMATIVO (Efecto Glow) --- */
+
+.bg-primary:hover {
+  /* 1. Cambio de color a uno más vibrante */
+  background-color: var(--hover-green);
+  
+  /* 2. Efecto de elevación */
+  transform: translateY(-3px);
+  
+  /* 3. Triple sombra para crear un efecto de "bombilla" encendida */
+  box-shadow: 
+    0 0 10px rgba(16, 185, 129, 0.4), 
+    0 0 25px rgba(16, 185, 129, 0.2),
+    0 0 40px rgba(16, 185, 129, 0.1);
+  
+  /* 4. Cursor de mano */
+  cursor: pointer;
+}
+
+/* Regla específica para la sintaxis de Tailwind si la usas */
+.hover\:bg-primary:hover {
+  background-color: var(--hover-green) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+}
+
+/* --- EXTRA: Efecto para los Iconos (LinkedIn, GitHub) --- */
+.icon-hover:hover {
+  color: var(--hover-green);
+  filter: drop-shadow(0 0 8px var(--primary-green));
+  transform: scale(1.1);
+  transition: all 0.2s ease;
+}
+
+/* --- NUEVAS CLASES DE TEXTO --- */
+
+.text-primary {
+  /* Un verde esmeralda con mucha luz para títulos y nombres */
+  color: #10b981; 
+  /* Un resplandor muy suave para que parezca que el texto "brilla" */
+  text-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+  font-weight: 700;
+  letter-spacing: -0.02em; /* Hace que los títulos se vean más modernos */
+}
+
+.text-secondary {
+  /* Un verde grisáceo muy elegante para párrafos y descripciones */
+  /* Esto evita que el blanco puro deslumbre al usuario */
+  color: #94a3b8; 
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* --- VARIACIÓN DE TEXTO SECUNDARIO (Con toque verde) --- */
+.text-secondary-green {
+  /* Si prefieres que la descripción también tenga un tinte verdoso suave */
+  color: #a7f3d0; 
+  opacity: 0.8;
+}
+
+/* --- REGLAS DE INTERACCIÓN (Hover) --- */
+
+/* Para cuando pases el ratón por un título o enlace importante */
+.text-primary:hover {
+  color: #34d399;
+  text-shadow: 0 0 20px rgba(52, 211, 153, 0.6);
+  transition: all 0.3s ease;
+}
+
+/* Para que los párrafos secundarios ganen foco al pasar el ratón */
+.text-secondary:hover {
+  color: #f1f5f9; /* Se vuelve casi blanco al hacer hover */
+  transition: color 0.2s ease;
+}
+
+.text-shadow {
+  text-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+}
+
+.salt_linea {
+  white-space: pre-line;
+}
+
+
+  /* Importamos lo que definimos antes */
+  .text-primary {
+    color: #10b981;
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+  }
+
+  .bg-primary {
+    background-color: #10b981;
+  }
+
+  /* Clase especial para el botón para no repetir código */
+  .btn-contact {
+    background-color: #10b981;
+    color: #064e3b;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+  }
+
+  .btn-contact:hover {
+    background-color: #34d399;
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+  }
+
+  /* Estilo para el subrayado del nav */
+  .bg-primary {
+    background-color: #10b981;
+  }

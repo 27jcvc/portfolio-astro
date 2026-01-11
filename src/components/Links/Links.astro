@@ -1,0 +1,52 @@
+---
+import { Icon } from "astro-icon/components";
+import { PERSONAL_INFO } from "../../data/personal";
+import { getIconName } from "../../utils/icons";
+
+interface Props {
+    class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["flex items-center gap-6", className]}>
+    {
+        PERSONAL_INFO.socialLinks &&
+            PERSONAL_INFO.socialLinks.map((link) => (
+                <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-link"
+                    aria-label={`Mi perfil de ${link.label}`}
+                >
+                    <Icon 
+                        name={`lucide:${getIconName(link.label)}`} 
+                        class="size-6" 
+                    />
+                </a>
+            ))
+    }
+</div>
+
+<style>
+    .social-link {
+        color: #10b981; /* Tu verde principal */
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .social-link:hover {
+        color: #34d399; /* Verde más claro */
+        transform: scale(1.1) translateY(-2px);
+        /* El filtro drop-shadow hace que el icono "brille" */
+        filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.6));
+    }
+
+    .social-link:active {
+        transform: scale(0.95);
+    }
+</style>

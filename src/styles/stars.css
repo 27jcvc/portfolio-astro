@@ -1,0 +1,112 @@
+/* Starry Background Effect - Green Version */
+#stars,
+#stars2,
+#stars3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+/* Layer 1: Small stars (dense) - Emerald Green */
+#stars {
+    width: 1px;
+    height: 1px;
+    background: transparent;
+    box-shadow: 1744px 122px #34d399, 134px 1321px #34d399, 92px 859px #34d399, 123px 123px #34d399, 456px 456px #34d399, 789px 789px #34d399, 101px 202px #34d399, 303px 404px #34d399, 505px 606px #34d399, 707px 808px #34d399, 909px 1010px #34d399, 111px 1212px #34d399, 1313px 1414px #34d399, 1515px 1616px #34d399, 1717px 1818px #34d399, 1919px 50px #34d399, 20px 500px #34d399, 800px 300px #34d399, 1200px 600px #34d399, 1500px 1000px #34d399, 400px 1800px #34d399, 600px 150px #34d399, 100px 1100px #34d399, 1800px 400px #34d399, 350px 750px #34d399, 950px 1250px #34d399, 1650px 150px #34d399, 250px 1950px #34d399, 1150px 850px #34d399, 550px 250px #34d399, 150px 1350px #34d399, 1350px 1750px #34d399, 1750px 350px #34d399, 450px 1150px #34d399, 750px 1550px #34d399, 1250px 450px #34d399, 1650px 1850px #34d399, 50px 1650px #34d399, 850px 50px #34d399;
+    animation: animStar 70s linear infinite;
+}
+
+#stars:after {
+    content: " ";
+    position: absolute;
+    top: 2000px;
+    width: 1px;
+    height: 1px;
+    background: transparent;
+    box-shadow: 1744px 122px #34d399, 134px 1321px #34d399, 92px 859px #34d399, 123px 123px #34d399, 456px 456px #34d399, 789px 789px #34d399, 101px 202px #34d399, 303px 404px #34d399, 505px 606px #34d399, 707px 808px #34d399, 909px 1010px #34d399, 111px 1212px #34d399, 1313px 1414px #34d399, 1515px 1616px #34d399, 1717px 1818px #34d399, 1919px 50px #34d399, 20px 500px #34d399, 800px 300px #34d399, 1200px 600px #34d399, 1500px 1000px #34d399, 400px 1800px #34d399, 600px 150px #34d399, 100px 1100px #34d399, 1800px 400px #34d399, 350px 750px #34d399, 950px 1250px #34d399, 1650px 150px #34d399, 250px 1950px #34d399, 1150px 850px #34d399, 550px 250px #34d399, 150px 1350px #34d399, 1350px 1750px #34d399, 1750px 350px #34d399, 450px 1150px #34d399, 750px 1550px #34d399, 1250px 450px #34d399, 1650px 1850px #34d399, 50px 1650px #34d399, 850px 50px #34d399;
+}
+
+/* Layer 2: Medium stars - Light Mint */
+#stars2 {
+    width: 3px;
+    height: 3px;
+    background: transparent;
+    box-shadow: 544px 322px #6ee7b7, 734px 621px #6ee7b7, 892px 159px #6ee7b7, 223px 523px #6ee7b7, 656px 856px #6ee7b7, 389px 189px #6ee7b7, 501px 902px #6ee7b7, 1200px 1400px #6ee7b7, 100px 1600px #6ee7b7, 1800px 200px #6ee7b7, 400px 1000px #6ee7b7, 900px 400px #6ee7b7, 1500px 600px #6ee7b7, 250px 1800px #6ee7b7, 1100px 100px #6ee7b7, 650px 1300px #6ee7b7, 1450px 1700px #6ee7b7, 350px 450px #6ee7b7, 950px 1550px #6ee7b7, 1650px 850px #6ee7b7, 750px 250px #6ee7b7;
+    animation: animStar 120s linear infinite;
+}
+
+#stars2:after {
+    content: " ";
+    position: absolute;
+    top: 2000px;
+    width: 3px;
+    height: 3px;
+    background: transparent;
+    box-shadow: 544px 322px #6ee7b7, 734px 621px #6ee7b7, 892px 159px #6ee7b7, 223px 523px #6ee7b7, 656px 856px #6ee7b7, 389px 189px #6ee7b7, 501px 902px #6ee7b7, 1200px 1400px #6ee7b7, 100px 1600px #6ee7b7, 1800px 200px #6ee7b7, 400px 1000px #6ee7b7, 900px 400px #6ee7b7, 1500px 600px #6ee7b7, 250px 1800px #6ee7b7, 1100px 100px #6ee7b7, 650px 1300px #6ee7b7, 1450px 1700px #6ee7b7, 350px 450px #6ee7b7, 950px 1550px #6ee7b7, 1650px 850px #6ee7b7, 750px 250px #6ee7b7;
+}
+
+/* Layer 3: Large stars - Bright Mint */
+#stars3 {
+    width: 4px;
+    height: 4px;
+    background: transparent;
+    box-shadow: 244px 722px #a7f3d0, 934px 221px #a7f3d0, 192px 459px #a7f3d0, 423px 823px #a7f3d0, 156px 156px #a7f3d0, 1100px 1200px #a7f3d0, 300px 1500px #a7f3d0, 1600px 400px #a7f3d0, 800px 1000px #a7f3d0, 1400px 1800px #a7f3d0, 200px 300px #a7f3d0, 1000px 700px #a7f3d0;
+    animation: animStar 180s linear infinite;
+}
+
+#stars3:after {
+    content: " ";
+    position: absolute;
+    top: 2000px;
+    width: 4px;
+    height: 4px;
+    background: transparent;
+    box-shadow: 244px 722px #a7f3d0, 934px 221px #a7f3d0, 192px 459px #a7f3d0, 423px 823px #a7f3d0, 156px 156px #a7f3d0, 1100px 1200px #a7f3d0, 300px 1500px #a7f3d0, 1600px 400px #a7f3d0, 800px 1000px #a7f3d0, 1400px 1800px #a7f3d0, 200px 300px #a7f3d0, 1000px 700px #a7f3d0;
+}
+
+@keyframes animStar {
+    from {
+        transform: translateY(0px);
+    }
+    to {
+        transform: translateY(-2000px);
+    }
+
+
+    
+}
+
+
+body {
+    margin: 0;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: lighter;
+    padding: 0;
+    min-height: 100vh; /* Asegura que ocupe toda la pantalla */
+    position: relative;
+    background-color: #020503; /* Un negro con un toque de verde muy sutil */
+    
+    /* Degradado Base en Verde */
+    /* Usamos un verde esmeralda (#10b981) o un verde bosque eléctrico (#00ff87) */
+    background-image: radial-gradient(
+        circle at 50% -10%, 
+        rgba(16, 185, 129, 0.4) 0%,  /* Verde principal con transparencia */
+        rgba(5, 20, 15, 0.8) 40%,    /* Transición oscura */
+        #020503 80%                  /* Fondo final */
+    );
+    background-attachment: fixed;
+}
+
+/* Capa de ruido */
+body::before {
+    content: "";
+    position: fixed; /* Fixed para que no se corte al hacer scroll */
+    inset: 0;
+    opacity: 0.04; /* Subido ligeramente para que se note en el verde */
+    pointer-events: none;
+    background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+    z-index: 1;
+}
