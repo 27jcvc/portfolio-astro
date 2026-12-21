@@ -1,36 +1,31 @@
 ---
-import Links from "../Links/Links.astro";
-import Title from "../UI/Title.astro";
+import { copy, type Language } from "../../data/copy";
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = copy[lang];
 import { PERSONAL_INFO } from "../../data/personal";
+import { Icon } from "astro-icon/components";
+import Links from "../Links/Links.astro";
 ---
+<header id="home" class="min-h-[85svh] max-w-6xl mx-auto px-6 pt-28 pb-16 grid md:grid-cols-[3fr_2fr] items-center gap-10">
+  <div>
 
-<header
-  id="home"
-  class="relative h-screen flex flex-col items-center justify-center text-center px-4"
->
-  <main class="relative z-10 flex flex-col items-center">
-    <Title level={1} animate={true}>
-      Hi, I'm {PERSONAL_INFO.name}
-    </Title>
-    <p
-      class="text-lg md:text-2xl text-white mb-8 max-w-2xl font-medium"
-      data-aos="fade-up"
-      data-aos-delay="200"
-    >
-      {PERSONAL_INFO.heroDescription}
+    <h1 class="text-6xl lg:text-[clamp(4rem,7vw,5.75rem)] font-bold tracking-tight mb-3">{PERSONAL_INFO.name}</h1>
+    <p class="mb-5 text-xl sm:text-2xl font-semibold tracking-tight text-balance text-emerald-300">{t.role}</p>
+    <p class="text-lg md:text-xl leading-relaxed text-gray-300 max-w-lg">
+      {t.summary}
     </p>
-    <div data-aos="fade-up" data-aos-delay="400">
-      <Links />
+    <div class="mt-8 grid w-full max-w-lg min-[420px]:grid-cols-2 gap-x-4 gap-y-3 text-center">
+      <a class="inline-flex items-center justify-center rounded-full bg-emerald-400 text-emerald-950 font-semibold px-4 py-3 hover:bg-emerald-300" href="#projects">{t.view}</a>
+      <a href={`/Julio-Vazquez-CV-${lang}.pdf`} download type="application/pdf"
+        class="inline-flex items-center justify-center gap-2 rounded-full border border-emerald-300/60 px-4 py-3 font-semibold text-emerald-200 hover:bg-emerald-300/10">
+        <Icon name="lucide:download" class="size-5" aria-hidden="true" />
+        {t.download}<span class="sr-only"> (PDF)</span>
+      </a>
+      <Links lang={lang} />
     </div>
-    <!-- <a
-      href={PERSONAL_INFO.resumeUrl}
-      class="btn-contact"
-      data-aos="fade-up"
-      data-aos-delay="600"
-    > -->
-      <!-- About me -->
-    <!-- </a> -->
-    
-  </main>
-  <!-- Colors:  -->
+  </div>
+  <div class="portrait rounded-2xl w-full max-w-sm mx-auto overflow-hidden shadow-[8px_8px_0_#064e3b]">
+    <img src="/images/imageGithub.jpg" width="320" height="320" fetchpriority="high" alt={PERSONAL_INFO.name} class="block h-auto w-full aspect-square" />
+  </div>
 </header>

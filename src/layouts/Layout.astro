@@ -1,53 +1,58 @@
 ---
+import type { Language } from "../data/copy";
+interface Props { lang: Language }
+const { lang } = Astro.props;
+import Seo from "../components/Seo.astro";
 import "../styles/global.css";
 import Navbar from "../components/Navbar/NavBar.astro";
 import Footer from "../components/Footer/Footer.astro";
 import Background from "../components/UI/Background.astro";
-import "aos/dist/aos.css";
-
-interface Props {
-	title?: string;
-	description?: string;
-}
 
 
-// Definimos las variables para que sea fácil cambiarlas
-const { 
-	title = "Julio Vazquez | Fullstack Developer",
-	description = "Portafolio de Julio Vazquez.",
-	// url = "https://tu-dominio.com",
-	// image = "/Portfolio-developers-astro-main/public/images/imageGithub.jpg" // Ruta a la imagen en la carpeta public
-} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
     <head>
         <meta charset="UTF-8" />
-        <meta name="description" content={description} />
         <meta name="viewport" content="width=device-width" />
-        <link rel="icon" type="image/jpg" href="/Portfolio-developers-astro-main/public/images/imageGithub.jpg" />
+        <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
         <meta name="generator" content={Astro.generator} />
-        <title>{title}</title>
-
-
-		<meta property="og:type" content="website" />
-		<!-- <meta property="og:url" content={url} /> -->
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<!-- <meta property="og:image" content={new URL(image, Astro.url)} /> -->
+        <link rel="preload" as="image" href="/images/imageGithub.jpg" fetchpriority="high" />
+        <script is:inline>
+            (() => {
+                const root = document.documentElement;
+                const internal = document.referrer && new URL(document.referrer).origin === location.origin;
+                const reload = performance.getEntriesByType("navigation")[0]?.type === "reload";
+                if ((!internal || reload) && (!location.hash || location.hash === "#home")) {
+                    root.classList.add("first-visit");
+                }
+                root.classList.add("portrait-enabled");
+                document.addEventListener("DOMContentLoaded", async () => {
+                    const image = document.querySelector("#home img");
+                    if (!image) return;
+                    try {
+                        await image.decode();
+                        image.classList.add("decoded");
+                    } catch {
+                        root.classList.add("portrait-missing");
+                    }
+                }, { once: true });
+            })();
+        </script>
+        <Seo lang={lang} />
     </head>
 
-    <body class="text-white bg-[#020503] antialiased"> 
+    <body class="text-white bg-[#020503] antialiased">
         <Background />
-        
-        <Navbar />
+
+        <Navbar lang={lang} />
 
         <main>
             <slot />
         </main>
 
-        <Footer />
+        <Footer lang={lang} />
 
         <style is:global>
             :root {
@@ -93,14 +98,6 @@ const {
             }
         </style>
 
-        <script>
-            import AOS from "aos";
-            AOS.init({
-                duration: 1000, // 2000 era un poco lento, 1000 se siente más ágil
-                easing: "ease-out-cubic",
-                once: true,
-                offset: 50,
-            });
-        </script>
+
     </body>
 </html>

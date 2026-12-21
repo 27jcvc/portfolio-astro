@@ -1,0 +1,71 @@
+---
+import { copy, type Language } from "../data/copy";
+import { PERSONAL_INFO } from "../data/personal";
+import { PROJECTS } from "../data/projects";
+
+import { languages, locales } from "../data/locales";
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = copy[lang];
+const title = PERSONAL_INFO.name + " | " + t.role;
+const es = new URL("/", Astro.site).href;
+const page = (code: Language) => new URL(locales[code].path, Astro.site).href;
+const canonical = page(lang);
+const image = new URL("/images/imageGithub.jpg", Astro.site).href;
+const personId = es + "#person";
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": canonical + "#profile",
+  isPartOf: {
+    "@type": "WebSite",
+    "@id": es + "#website",
+    name: PERSONAL_INFO.name,
+    url: es,
+    inLanguage: languages,
+  },
+  url: canonical,
+  inLanguage: lang,
+  name: title,
+  description: t.meta,
+  mainEntity: {
+    "@type": "Person",
+    "@id": personId,
+    name: PERSONAL_INFO.name,
+    url: es,
+    image,
+    description: t.role + ". " + t.summary,
+    sameAs: PERSONAL_INFO.socialLinks.map(link => link.href).filter(url => url.startsWith("https://")),
+    mainEntityOfPage: { "@id": canonical + "#profile" },
+    knowsLanguage: ["es", "ca", "en"],
+    knowsAbout: ["Java", "PHP", "SQL", "JavaScript", "TypeScript", "REST", "Linux"],
+  },
+  mentions: PROJECTS.map(project => ({
+    "@type": "SoftwareSourceCode",
+    name: project[lang][0],
+    description: project[lang][1],
+    ...(project.demo && { url: project.demo }),
+    codeRepository: "https://github.com/27jcvc/" + project.repo,
+    author: { "@id": personId },
+  })),
+};
+---
+<title>{title}</title>
+<meta name="description" content={t.meta} />
+<meta name="author" content={PERSONAL_INFO.name} />
+<link rel="canonical" href={canonical} />
+{languages.map(code => <link rel="alternate" hreflang={code} href={page(code)} />)}
+<link rel="alternate" hreflang="x-default" href={es} />
+<meta property="og:type" content="profile" />
+<meta property="og:site_name" content={PERSONAL_INFO.name} />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={t.meta} />
+<meta property="og:locale" content={locales[lang].region} />
+{languages.filter(code => code !== lang).map(code => (
+  <meta property="og:locale:alternate" content={locales[code].region} />
+))}
+<meta property="og:image" content={image} />
+<meta property="og:image:alt" content={PERSONAL_INFO.name} />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json" set:html={JSON.stringify(profile).replaceAll("<", "\\u003c")} />

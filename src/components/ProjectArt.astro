@@ -1,0 +1,46 @@
+---
+interface Props { repo: string }
+const { repo } = Astro.props;
+---
+<svg aria-hidden="true" viewBox="0 0 240 160" fill="none" stroke="currentColor"
+  stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
+  class="w-full rounded-xl max-h-44" data-repo={repo}>
+  {repo === "Persistencia-API-JSON" ? (
+    <g>
+      {[88,64,40].map(y => (
+        <g transform={`translate(120 ${y})`}>
+          <path d="M-50 0v24a50 15 0 0 0 100 0V0" fill="#093c32"/>
+          <ellipse rx="50" ry="15" fill="#126451"/>
+          <circle cx="32" cy="21" r="2" fill="currentColor"/>
+        </g>
+      ))}
+      <path d="M51 62h-6q-6 0-6 6v7l-6 5 6 5v7q0 6 6 6h6m138-36h6q6 0 6 6v7l6 5-6 5v7q0 6-6 6h-6"/>
+    </g>
+  ) : repo === "ProjectCiro" ? (
+    <g>
+      <path fill="#533817" d="M55 60l27-29h76l27 29-65 74z"/>
+      <path d="M55 60h130M82 31l11 29 27-29 27 29 11-29M93 60l27 74 27-74" />
+      <path fill="currentColor" d="M174 18q0 14 14 14-14 0-14 14 0-14-14-14 14 0 14-14Z"/>
+    </g>
+  ) : (
+    <g>
+      <rect x="48" y="29" width="144" height="102" rx="8" fill="#192c52"/>
+      <path d="M48 51h144M60 40h1m8 0h1m8 0h1"/>
+      <path stroke-width="4" d="M99 77L83 91l16 14m42-28 16 14-16 14m-14-35-14 42"/>
+    </g>
+  )}
+</svg>
+<style>
+  svg {
+    color: #83f6cd;
+    background: radial-gradient(ellipse, #104b3e, #061f1b);
+  }
+  [data-repo="ProjectCiro"] {
+    color: #ffda92;
+    background: radial-gradient(ellipse, #49321e, #201912);
+  }
+  [data-repo="portfolio-astro"] {
+    color: #aecbff;
+    background: radial-gradient(ellipse, #233963, #10182b);
+  }
+</style>

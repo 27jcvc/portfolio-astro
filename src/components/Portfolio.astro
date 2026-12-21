@@ -1,0 +1,50 @@
+---
+import { copy, type Language } from "../data/copy";
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = copy[lang];
+import { Icon } from "astro-icon/components";
+import ProjectArt from "./ProjectArt.astro";
+import Layout from "../layouts/Layout.astro";
+import Header from "./Header/Header.astro";
+import About from "./About/About.astro";
+import Contact from "./Contact/Contact.astro";
+import Section from "./UI/Section.astro";
+import { PROJECTS } from "../data/projects";
+---
+<Layout lang={lang}>
+  <Header lang={lang} />
+  <Section id="projects" title={t.projects}>
+    <div class="w-full max-w-5xl border-y border-white/15 divide-y divide-white/15">
+      {PROJECTS.map(({repo, stack, demo, [lang]: [title, description]}) => (
+        <article class="relative grid sm:grid-cols-[24%_1fr] items-center gap-6 sm:gap-10 py-8">
+          <ProjectArt repo={repo} />
+          <div>
+            <p class="text-sm font-mono text-emerald-300">{stack}</p>
+            <h3 class="mt-2 text-3xl font-semibold tracking-tight">
+              <a href={`https://github.com/27jcvc/${repo}`} class="hover:text-emerald-200">
+                {title}<span class="sr-only"> {t.source}</span>
+              </a>
+            </h3>
+            <p class="mt-3 leading-7 text-gray-300 max-w-2xl">{description}</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-medium">
+              <a href={`https://github.com/27jcvc/${repo}`} class="inline-flex items-center gap-2 min-h-11 text-emerald-300 hover:underline underline-offset-4">
+                GitHub <span class="sr-only">{title}</span>
+                <Icon name="lucide:arrow-up-right" class="size-5" aria-hidden="true" />
+              </a>
+              {demo && (
+                <a href={demo} class="ml-auto inline-flex items-center gap-2 min-h-11 rounded-full border border-emerald-300/50 px-4 text-emerald-200 hover:bg-emerald-300 hover:text-emerald-950">
+                  {t.demo} <span class="sr-only">{title}</span>
+                  <Icon name="lucide:external-link" class="size-4" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <a class="mt-8 underline underline-offset-4 text-emerald-300" href="https://github.com/27jcvc?tab=repositories">{t.all}</a>
+  </Section>
+  <About lang={lang} />
+  <Contact lang={lang} />
+</Layout>

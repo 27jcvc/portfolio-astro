@@ -1,4 +1,8 @@
 ---
+import { copy, type Language } from "../../data/copy";
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = copy[lang];
 
 import { getIconName } from "../../utils/icons";
 
@@ -23,7 +27,7 @@ import { PERSONAL_INFO } from "../../data/personal";
                         href={link.href}
                         rel="noopener noreferrer"
                         class="text-gray-400 hover:text-primary transition-all duration-300 hover:scale-110 active:scale-95 icon-glow"
-                        aria-label={`Mi perfil de ${link.label}`}
+                        aria-label={link.label === "Email" ? t.email : link.label}
                         target="_blank"
                         rel="noopener noreferrer"
                     >

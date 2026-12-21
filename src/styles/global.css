@@ -134,3 +134,32 @@
   .bg-primary {
     background-color: #10b981;
   }
+
+.portrait {
+  background: radial-gradient(ellipse at top, #08382b, #04140f);
+}
+
+.portrait-enabled .portrait img:not(.decoded) { opacity: 0; }
+.portrait-missing .portrait { display: none; }
+.portrait-missing #home { grid-template-columns: 1fr; }
+
+html { --reveal-duration: 650ms; }
+html.first-visit { --reveal-duration: 1.45s; }
+
+nav, main, footer {
+  animation: portfolio-fade var(--reveal-duration) cubic-bezier(.36, .06, .25, 1) backwards;
+}
+
+.portrait img {
+  transition: opacity 450ms ease-out;
+}
+
+@keyframes portfolio-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { --reveal-duration: 300ms; }
+  html.first-visit { --reveal-duration: 850ms; }
+}

@@ -1,83 +1,51 @@
 ---
-import { PERSONAL_INFO } from "../../data/personal";
-import Section from "../UI/Section.astro";
 import { Icon } from "astro-icon/components";
-
-
+import { copy, type Language } from "../../data/copy";
+import { PERSONAL_INFO } from "../../data/personal";
 import { getIconName } from "../../utils/icons";
 
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = copy[lang];
+const email = PERSONAL_INFO.socialLinks.find(link => link.href.startsWith("mailto:"));
+const profiles = PERSONAL_INFO.socialLinks.filter(link => link.href.startsWith("https:"));
 ---
-<Section id="contact" title="Get in Touch" titleClassName="mb-8 text-primary">
-    
-    <p
-        class="text-xl text-secondary mb-16 text-center max-w-2xl font-light salt_linea"
-        data-aos="fade-up"
-        data-aos-delay="200"
-    >
-        I'm always open to discussing new projects, creative ideas or
-        opportunities to be part of your visions.
-    </p>
-
-    <div
-        class="w-full max-w-xl space-y-4 flex flex-col items-center"
-        data-aos="fade-up"
-        data-aos-delay="400"
-    >
-        {
-            PERSONAL_INFO.socialLinks &&
-                PERSONAL_INFO.socialLinks.map((link) => (
-                    <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn-contact w-full flex items-center justify-center gap-3 group"
-                        aria-label={`Mi perfil de ${link.label}`}
-                    >
-                        <Icon 
-                            name={`lucide:${getIconName(link.label)}`} 
-                            class="size-5 transition-transform group-hover:scale-110" 
-                        />
-                        <span>{link.label}</span>
-                    </a>
-                ))
-        }
+<section id="contact" class="px-6 pt-24 pb-20 text-center">
+  <div class="mx-auto max-w-5xl border-t border-emerald-300/30 pt-14">
+    <h2 class="text-4xl font-bold tracking-tight md:text-5xl">{t.contact}</h2>
+    <p class="mx-auto mt-5 max-w-xl text-lg leading-7 text-gray-300">{t.invite}</p>
+    <div class="mx-auto mt-8 flex w-fit flex-col divide-y divide-white/15 sm:flex-row sm:divide-x sm:divide-y-0">
+      {email && (
+        <a href={email.href} class="text-emerald-300">
+          <Icon name="lucide:mail" class="size-5" aria-hidden="true" />
+          {t.writeMe}
+        </a>
+      )}
+      {profiles.map(({ href, label }) => (
+        <a href={href}>
+          <Icon name={`lucide:${getIconName(label)}`} class="size-5" aria-hidden="true" />
+          {label}
+          <Icon name="lucide:arrow-up-right" class="size-4 text-emerald-300" aria-hidden="true" />
+        </a>
+      ))}
     </div>
-
-    <style>
-        /* Color de título con resplandor */
-        .text-primary {
-            color: #10b981;
-            text-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
-        }
-
-        /* Color de párrafo optimizado para lectura en fondo oscuro */
-        .text-secondary {
-            color: #94a3b8;
-        }
-
-        /* Botón con efecto de iluminación (Glow) */
-        .btn-contact {
-            background-color: #10b981;
-            color: #064e3b;
-            padding: 1rem 1.5rem;
-            border-radius: 9999px; /* Botón píldora */
-            font-weight: 600;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
-            text-decoration: none;
-        }
-
-        .btn-contact:hover {
-            background-color: #34d399;
-            transform: translateY(-3px);
-            /* El resplandor se intensifica al pasar el ratón */
-            box-shadow: 0 0 25px rgba(16, 185, 129, 0.5);
-            color: #052c22;
-        }
-
-        /* Para el manejo de saltos de línea en el párrafo */
-        .salt_linea {
-            white-space: pre-line;
-        }
-    </style>
-</Section>
+  </div>
+</section>
+<style>
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.75rem;
+    font-weight: 600;
+  }
+  a:hover, a:focus-visible {
+    color: #6ee7b7;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  #contact > div {
+    background: radial-gradient(ellipse at top, rgb(16 185 129 / 15%), transparent 70%);
+  }
+</style>
