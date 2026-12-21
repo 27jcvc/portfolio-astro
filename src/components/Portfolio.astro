@@ -15,9 +15,9 @@ import { PROJECTS } from "../data/projects";
 <Layout lang={lang}>
   <Header lang={lang} />
   <Section id="projects" title={t.projects}>
-    <div class="w-full max-w-5xl border-y border-white/15 divide-y divide-white/15">
+    <div class="w-full border-y border-white/15 divide-y divide-white/15">
       {PROJECTS.map(({repo, stack, demo, [lang]: [title, description]}) => (
-        <article class="relative grid sm:grid-cols-[24%_1fr] items-center gap-6 sm:gap-10 py-8">
+        <article class="relative grid sm:grid-cols-[29%_1fr] items-center gap-6 sm:gap-10 lg:gap-14 py-8 lg:py-12">
           <ProjectArt repo={repo} />
           <div>
             <p class="text-sm font-mono text-emerald-300">{stack}</p>
@@ -26,7 +26,7 @@ import { PROJECTS } from "../data/projects";
                 {title}<span class="sr-only"> {t.source}</span>
               </a>
             </h3>
-            <p class="mt-3 leading-7 text-gray-300 max-w-2xl">{description}</p>
+            <p class="mt-3 leading-7 lg:text-lg lg:leading-8 text-gray-300 max-w-2xl">{description}</p>
             <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-medium">
               <a href={`https://github.com/27jcvc/${repo}`} class="inline-flex items-center gap-2 min-h-11 text-emerald-300 hover:underline underline-offset-4">
                 GitHub <span class="sr-only">{title}</span>

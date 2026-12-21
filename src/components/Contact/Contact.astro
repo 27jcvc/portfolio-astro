@@ -10,11 +10,11 @@ const t = copy[lang];
 const email = PERSONAL_INFO.socialLinks.find(link => link.href.startsWith("mailto:"));
 const profiles = PERSONAL_INFO.socialLinks.filter(link => link.href.startsWith("https:"));
 ---
-<section id="contact" class="px-6 pt-24 pb-20 text-center">
-  <div class="mx-auto max-w-5xl border-t border-emerald-300/30 pt-14">
+<section id="contact" class="mx-auto max-w-6xl px-6 pt-24 pb-20 md:pb-28 text-center">
+  <div class="border-t border-emerald-300/30 pt-14 md:pt-24 md:pb-12">
     <h2 class="text-4xl font-bold tracking-tight md:text-5xl">{t.contact}</h2>
-    <p class="mx-auto mt-5 max-w-xl text-lg leading-7 text-gray-300">{t.invite}</p>
-    <div class="mx-auto mt-8 flex w-fit flex-col divide-y divide-white/15 sm:flex-row sm:divide-x sm:divide-y-0">
+    <p class="mx-auto mt-6 max-w-xl text-lg md:text-xl leading-7 text-gray-300">{t.invite}</p>
+    <div class="mx-auto mt-10 flex w-fit md:text-lg flex-col divide-y divide-white/15 sm:flex-row sm:divide-x sm:divide-y-0">
       {email && (
         <a href={email.href} class="text-emerald-300">
           <Icon name="lucide:mail" class="size-5" aria-hidden="true" />
