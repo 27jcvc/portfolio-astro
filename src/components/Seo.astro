@@ -34,7 +34,7 @@ const profile = {
     name: PERSONAL_INFO.name,
     url: es,
     image,
-    description: t.role + ". " + t.summary,
+    description: t.summary,
     sameAs: PERSONAL_INFO.socialLinks.map(link => link.href).filter(url => url.startsWith("https://")),
     mainEntityOfPage: { "@id": canonical + "#profile" },
     knowsLanguage: ["es", "ca", "en"],

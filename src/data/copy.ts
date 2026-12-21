@@ -4,8 +4,8 @@ export const copy = {
   es: {
     role: "Desarrollador web junior y técnico de sistemas",
     download: "Descargar CV",
-    summary: "Estudio Desarrollo de Aplicaciones Web. Con Java y PHP creo APIs y conecto aplicaciones con bases de datos. También tengo experiencia en soporte informático y formación en redes.",
-    meta: "Julio Vazquez, técnico de sistemas y estudiante de Desarrollo de Aplicaciones Web. Proyectos de backend con Java, PHP, APIs REST y bases de datos.",
+    summary: "Desarrollador web enfocado en Backend con Java y PHP. Me apoyo en mi experiencia previa en sistemas, redes y soporte técnico para crear soluciones sólidas, con una visión completa de cómo funciona una aplicación de principio a fin.",
+    meta: "Julio Vazquez, desarrollador web junior enfocado en backend con Java y PHP. Proyectos con APIs REST y bases de datos, formación y experiencia en sistemas.",
     projects: "Proyectos", view: "Ver proyectos", source: "en GitHub", demo: "Ver demo",
     all: "Ver todos mis repositorios en GitHub",
     education: "Formación", background: "Formación y experiencia",
@@ -31,8 +31,8 @@ export const copy = {
   en: {
     role: "Junior web developer and IT technician",
     download: "Download CV",
-    summary: "I study web application development and use Java and PHP to build APIs and connect applications to databases. I also have experience in IT support and a background in networking.",
-    meta: "Julio Vazquez, IT technician and web development student. Explore backend projects built with Java, PHP, REST APIs and databases.",
+    summary: "I’m a web developer focused on backend development with Java and PHP. I draw on my experience in IT systems, networking and technical support to build reliable software with a clear understanding of how applications work from end to end.",
+    meta: "Julio Vazquez, junior web developer focused on backend development with Java and PHP. Explore my REST API and database projects and IT support experience.",
     projects: "Projects", view: "View projects", source: "on GitHub", demo: "Live demo",
     all: "View all my repositories on GitHub",
     education: "Education", background: "Education and experience",
@@ -58,8 +58,8 @@ export const copy = {
   it: {
     role: "Sviluppatore web junior e tecnico informatico",
     download: "Scarica CV",
-    summary: "Studio sviluppo di applicazioni web. Uso Java e PHP per creare API e collegare le applicazioni ai database. Ho esperienza nell’assistenza informatica e una formazione in sistemi e reti.",
-    meta: "Julio Vazquez, sviluppatore web junior e tecnico informatico. Scopri i miei progetti in Java e PHP, le API REST e il mio percorso di formazione.",
+    summary: "Sono uno sviluppatore web specializzato nello sviluppo backend con Java e PHP. Mi baso sulla mia esperienza in sistemi, reti e assistenza tecnica per creare soluzioni solide, con una visione completa di come funziona un’applicazione dall’inizio alla fine.",
+    meta: "Julio Vazquez, sviluppatore web junior orientato al backend con Java e PHP. Scopri i miei progetti con API REST e database e la mia esperienza nei sistemi IT.",
     projects: "Progetti",
     view: "Vedi progetti",
     source: "su GitHub",
